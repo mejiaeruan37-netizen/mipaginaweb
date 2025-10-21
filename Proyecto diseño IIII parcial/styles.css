@@ -1,0 +1,139 @@
+/* ====================================== */
+/* == styles.css: Estilos Generales     == */
+/* ====================================== */
+:root {
+    --color-primary: #1e3a8a; 
+    --color-secondary: #d4edda; 
+    --color-text: #1f2937; 
+    --color-light: #f9fafb; 
+    --color-verde-bajo: #d4edda; 
+    --color-texto-verde: #155724;
+    --color-amarillo-limite: #fff3cd; 
+    --color-texto-amarillo: #856404;
+    --color-rojo-lleno: #f8d7da; 
+    --color-texto-rojo: #721c24;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: var(--color-light); 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px; 
+    min-height: 100vh; 
+}
+.container { width: 100%; max-width: 650px; }
+
+/* Contadores */
+#contenedorGeneralContadores { margin-top: 30px; width: 100%; }
+#totalSolicitudesPanel, #cuposSeccionPanel { padding: 15px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); border: 1px solid #e5e7eb; margin-bottom: 20px; }
+#totalSolicitudesDisplay { padding: 15px; border-radius: 6px; background-color: var(--color-secondary); color: var(--color-primary); font-size: 1.1em; font-weight: bold; text-align: center; border: 1px solid var(--color-primary); }
+#cuposSeccionPanel h3 { color: var(--color-primary); font-size: 1.2em; margin-bottom: 15px; text-align: center; }
+.contador-lista { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.contador-item { padding: 10px 15px; border-radius: 6px; font-size: 0.9em; font-weight: bold; color: var(--color-text); min-width: 150px; text-align: center; flex-grow: 1; }
+.contador-item .cupos-restantes { font-size: 1.2em; display: block; margin-top: 3px; }
+.contador-item.verde-bajo { background-color: var(--color-verde-bajo) !important; color: var(--color-texto-verde) !important; border: 1px solid var(--color-texto-verde) !important; }
+.contador-item.amarillo-limite { background-color: var(--color-amarillo-limite) !important; color: var(--color-texto-amarillo) !important; border: 1px solid var(--color-texto-amarillo) !important; }
+.contador-item.rojo-lleno { background-color: var(--color-rojo-lleno) !important; color: var(--color-texto-rojo) !important; border: 1px solid var(--color-texto-rojo) !important; }
+
+/* Formulario */
+.formulario-matricula { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); }
+.formulario-matricula h2 { color: var(--color-primary); border-bottom: 2px solid var(--color-secondary); padding-bottom: 10px; margin-bottom: 5px; }
+fieldset { border: 1px solid #ccc; padding: 20px; margin-bottom: 20px; border-radius: 4px; }
+legend { color: var(--color-primary); font-weight: bold; padding: 0 10px; }
+.input-group { margin-bottom: 15px; }
+.input-row { display: flex; gap: 20px; }
+.input-row > .input-group { flex: 1; }
+.radio-group { display: flex; gap: 20px; align-items: center; margin-top: 5px; }
+.input-group label { display: block; margin-bottom: 5px; font-weight: 600; color: var(--color-text); }
+.input-group input:not([type="radio"]), .input-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+.btn-enviar { display: block; width: 100%; padding: 15px; background-color: var(--color-primary); color: white; font-size: 18px; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; }
+
+/* Botón de Guardar (Envío del formulario) - Se mantiene grande para el foco principal */
+.btn-enviar { 
+    display: block; 
+    width: 100%; 
+    padding: 18px; /* Aumentado */
+    background-color: var(--color-primary); 
+    color: white; 
+    font-size: 20px; /* Aumentado */
+    font-weight: bold; 
+    border: none; 
+    border-radius: 8px; /* Aumentado */
+    cursor: pointer;
+    margin-bottom: 20px; /* Más espacio inferior */
+    box-shadow: 0 6px 15px rgba(30, 58, 138, 0.3); /* Sombra más fuerte */
+    transition: all 0.2s ease;
+}
+.btn-enviar:hover {
+    background-color: #1a42a0;
+    transform: translateY(-2px); /* Pequeño efecto 3D */
+}
+
+
+/* ============================================== */
+/* == Estilos para Botón de IMPRIMIR (Mejorado) == */
+/* ============================================== */
+
+/* Botón de Guardar (Envío del formulario) - Primario */
+.btn-enviar { 
+    display: block; 
+    width: 100%; 
+    padding: 18px; 
+    background-color: var(--color-primary); 
+    color: white; 
+    font-size: 20px; 
+    font-weight: bold; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer;
+    /* ⬇️ ESPACIO INFERIOR GRANDE PARA SEPARARLO DEL BOTÓN DE IMPRIMIR */
+    margin-bottom: 20px; 
+    box-shadow: 0 6px 15px rgba(30, 58, 138, 0.3); 
+    transition: all 0.2s ease;
+}
+.btn-enviar:hover {
+    background-color: #1a42a0;
+    transform: translateY(-2px); 
+}
+
+/* ============================================== */
+/* == Estilos para Botón de IMPRIMIR (Mejorado) == */
+/* ============================================== */
+
+/* Estilos base para el botón de acción */
+.btn-accion {
+    padding: 15px 25px; 
+    font-size: 18px; 
+    font-weight: 700; 
+    border: 1px solid #218838; 
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    /* ⬇️ NO NECESITA MARGEN SUPERIOR GRANDE SI EL BOTÓN ANTERIOR TIENE MARGEN INFERIOR */
+    margin-top: 0; 
+    width: 100%; 
+    display: block; /* Asegura que ocupe todo el ancho para un buen espaciado */
+    text-align: center;
+}
+
+/* Estilos específicos para el botón de Imprimir (Verde y Destacado) */
+.btn-imprimir-ticket {
+    background-color: #28a745; 
+    color: white;
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4); 
+}
+
+.btn-imprimir-ticket:hover {
+    background-color: #218838; 
+    transform: translateY(-2px); 
+    box-shadow: 0 7px 20px rgba(40, 167, 69, 0.5); 
+}
+
+.btn-imprimir-ticket i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
